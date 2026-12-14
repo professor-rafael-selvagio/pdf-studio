@@ -45,6 +45,83 @@ const panels = new Map(
   ])
 );
 
+const themeToggleBtn = document.getElementById('theme-toggle');
+const sidebarNav = document.getElementById('sidebar-nav');
+const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+const mobileNavToggle = document.getElementById('mobile-nav-toggle');
+const mobileNavClose = document.getElementById('mobile-nav-close');
+
+function setTheme(theme) {
+  const next = theme === 'dark' ? 'dark' : 'light';
+  document.documentElement.setAttribute('data-theme', next);
+  try {
+    localStorage.setItem('pdf-studio-theme', next);
+  } catch {
+    // Ignore storage restriction
+  }
+  if (themeToggleBtn) {
+    const label = themeToggleBtn.querySelector('.theme-label');
+    if (label) {
+      label.textContent = next === 'dark' ? 'Claro' : 'Escuro';
+    }
+    themeToggleBtn.setAttribute(
+      'aria-label',
+      next === 'dark' ? 'Alternar para tema claro' : 'Alternar para tema escuro'
+    );
+  }
+}
+
+setTheme(document.documentElement.getAttribute('data-theme') || 'light');
+
+if (themeToggleBtn) {
+  themeToggleBtn.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    setTheme(current === 'dark' ? 'light' : 'dark');
+  });
+}
+
+function openMobileNav() {
+  if (!sidebarNav || !sidebarBackdrop) return;
+  sidebarNav.classList.add('is-open');
+  sidebarBackdrop.hidden = false;
+  if (mobileNavToggle) {
+    mobileNavToggle.setAttribute('aria-expanded', 'true');
+  }
+}
+
+function closeMobileNav() {
+  if (!sidebarNav || !sidebarBackdrop) return;
+  sidebarNav.classList.remove('is-open');
+  sidebarBackdrop.hidden = true;
+  if (mobileNavToggle) {
+    mobileNavToggle.setAttribute('aria-expanded', 'false');
+  }
+}
+
+if (mobileNavToggle) {
+  mobileNavToggle.addEventListener('click', () => {
+    if (sidebarNav?.classList.contains('is-open')) {
+      closeMobileNav();
+    } else {
+      openMobileNav();
+    }
+  });
+}
+
+if (mobileNavClose) {
+  mobileNavClose.addEventListener('click', closeMobileNav);
+}
+
+if (sidebarBackdrop) {
+  sidebarBackdrop.addEventListener('click', closeMobileNav);
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && sidebarNav?.classList.contains('is-open')) {
+    closeMobileNav();
+  }
+});
+
 for (const [toolId, initFn] of Object.entries(TOOL_INITIALIZERS)) {
   const panelEl = panels.get(toolId);
   if (panelEl) {
@@ -68,6 +145,7 @@ function activateTool(toolId, { updateHash = true } = {}) {
   }
 
   setStatus('', 'info');
+  closeMobileNav();
 
   if (updateHash && window.location.hash !== `#${targetId}`) {
     history.replaceState(null, '', `#${targetId}`);
