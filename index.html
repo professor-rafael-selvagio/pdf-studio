@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Junte arquivos PDF na ordem desejada diretamente no seu navegador, 100% gratuito e privado.">
+  <meta name="author" content="Prof. Esp. Rafael de Sena Selvagio">
   <title>Juntar PDF — Combine arquivos PDF no navegador</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -12,7 +13,7 @@
     <header class="app-header">
       <div class="brand-badge" aria-hidden="true">
         <span class="brand-dot"></span>
-        <span>Ferramenta Local</span>
+        <span>Ferramenta</span>
       </div>
       <h1>Juntar PDF</h1>
       <p class="subtitle">
@@ -108,6 +109,52 @@
         </p>
       </aside>
     </main>
+
+    <footer class="app-footer">
+      <p>Desenvolvido por <strong>Prof. Esp. Rafael de Sena Selvagio</strong></p>
+      <nav class="footer-links" aria-label="Links do autor">
+        <a href="https://github.com/professor-rafael-selvagio" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <span aria-hidden="true">•</span>
+        <a href="https://www.linkedin.com/in/rafaelselvagio/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </footer>
+  </div>
+
+  <div
+    id="preview-modal"
+    class="preview-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="preview-title"
+    hidden
+  >
+    <div class="preview-dialog">
+      <header class="preview-header">
+        <div class="preview-header-info">
+          <h2 id="preview-title" class="preview-title">Visualização do PDF</h2>
+          <p id="preview-meta" class="preview-meta"></p>
+        </div>
+        <div class="preview-header-actions">
+          <a
+            id="preview-open-tab"
+            class="btn btn-ghost"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Abrir em nova aba</a>
+          <button
+            type="button"
+            id="preview-close-btn"
+            class="btn btn-icon btn-icon-remove"
+            title="Fechar visualização"
+            aria-label="Fechar visualização"
+          >×</button>
+        </div>
+      </header>
+      <div class="preview-body">
+        <iframe id="preview-frame" class="preview-frame" title="Visualização do arquivo PDF"></iframe>
+      </div>
+    </div>
   </div>
 
   <script src="./vendor/pdf-lib.min.js"></script>

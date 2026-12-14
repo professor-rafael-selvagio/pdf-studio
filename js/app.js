@@ -18,12 +18,19 @@ const clearBtn = document.getElementById('clear-btn');
 const outputFilenameInput = document.getElementById('output-filename');
 const mergeBtn = document.getElementById('merge-btn');
 const mergeBtnLabel = document.getElementById('merge-btn-label');
+const previewModal = document.getElementById('preview-modal');
+const previewTitle = document.getElementById('preview-title');
+const previewMeta = document.getElementById('preview-meta');
+const previewOpenTab = document.getElementById('preview-open-tab');
+const previewCloseBtn = document.getElementById('preview-close-btn');
+const previewFrame = document.getElementById('preview-frame');
 
-/** @type {Array<{ id: string, name: string, size: number, pageCount: number, bytes: Uint8Array }>} */
+/** @type {Array<{ id: string, name: string, size: number, pageCount: number, bytes: Uint8Array, previewUrl?: string }>} */
 let pdfItems = [];
 let nextId = 1;
 let isMerging = false;
 let draggedIndex = null;
+let previewingItemId = null;
 
 function formatBytes(bytes) {
   if (!Number.isFinite(bytes) || bytes < 1024) {
@@ -65,6 +72,44 @@ function clearDropIndicators() {
   for (const el of pdfList.querySelectorAll('.pdf-item')) {
     el.classList.remove('drop-before', 'drop-after');
   }
+}
+
+function getPreviewUrl(item) {
+  if (!item.previewUrl) {
+    const blob = new Blob([item.bytes], { type: 'application/pdf' });
+    item.previewUrl = URL.createObjectURL(blob);
+  }
+  return item.previewUrl;
+}
+
+function revokePreviewUrl(item) {
+  if (item?.previewUrl) {
+    URL.revokeObjectURL(item.previewUrl);
+    item.previewUrl = undefined;
+  }
+}
+
+function openPreview(item) {
+  const url = getPreviewUrl(item);
+  previewingItemId = item.id;
+  previewTitle.textContent = item.name;
+  previewTitle.title = item.name;
+  previewMeta.textContent = `${formatBytes(item.size)} • ${pluralize(item.pageCount, 'página', 'páginas')}`;
+  previewOpenTab.href = url;
+  previewFrame.src = url;
+  previewModal.hidden = false;
+  document.body.classList.add('modal-open');
+  previewCloseBtn.focus();
+}
+
+function closePreview() {
+  if (previewModal.hidden) {
+    return;
+  }
+  previewModal.hidden = true;
+  previewFrame.src = 'about:blank';
+  previewingItemId = null;
+  document.body.classList.remove('modal-open');
 }
 
 function renderList() {
@@ -114,6 +159,22 @@ function renderList() {
     const actions = document.createElement('div');
     actions.className = 'item-actions';
 
+    const previewBtn = document.createElement('button');
+    previewBtn.type = 'button';
+    previewBtn.className = 'btn btn-icon btn-icon-preview';
+    previewBtn.title = 'Visualizar PDF';
+    previewBtn.setAttribute('aria-label', `Visualizar ${item.name}`);
+    previewBtn.disabled = isMerging;
+    previewBtn.innerHTML = `
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+        <circle cx="12" cy="12" r="3"></circle>
+      </svg>
+    `;
+    previewBtn.addEventListener('click', () => {
+      openPreview(item);
+    });
+
     const upBtn = document.createElement('button');
     upBtn.type = 'button';
     upBtn.className = 'btn btn-icon';
@@ -146,6 +207,10 @@ function renderList() {
     removeBtn.setAttribute('aria-label', `Remover ${item.name}`);
     removeBtn.disabled = isMerging;
     removeBtn.addEventListener('click', () => {
+      if (previewingItemId === item.id) {
+        closePreview();
+      }
+      revokePreviewUrl(item);
       pdfItems = pdfItems.filter((entry) => entry.id !== item.id);
       renderList();
       if (pdfItems.length === 0) {
@@ -153,7 +218,7 @@ function renderList() {
       }
     });
 
-    actions.append(upBtn, downBtn, removeBtn);
+    actions.append(previewBtn, upBtn, downBtn, removeBtn);
     li.append(handle, orderBadge, info, actions);
 
     li.addEventListener('dragstart', (event) => {
@@ -357,9 +422,33 @@ reverseBtn.addEventListener('click', () => {
 });
 
 clearBtn.addEventListener('click', () => {
+  closePreview();
+  for (const item of pdfItems) {
+    revokePreviewUrl(item);
+  }
   pdfItems = [];
   renderList();
   setStatus('Lista limpa.', 'info');
+});
+
+previewCloseBtn.addEventListener('click', closePreview);
+
+previewModal.addEventListener('click', (event) => {
+  if (event.target === previewModal) {
+    closePreview();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !previewModal.hidden) {
+    closePreview();
+  }
+});
+
+window.addEventListener('beforeunload', () => {
+  for (const item of pdfItems) {
+    revokePreviewUrl(item);
+  }
 });
 
 mergeBtn.addEventListener('click', async () => {

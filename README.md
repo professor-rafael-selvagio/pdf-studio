@@ -7,6 +7,7 @@ Aplicativo web estático **100% client-side** para unir múltiplos arquivos PDF 
 ## Funcionalidades
 
 - **Upload prático:** selecione múltiplos arquivos `.pdf` por clique ou arrastando para a área de envio.
+- **Visualização de PDFs:** visualize qualquer PDF enviado diretamente no navegador antes de juntar (modal integrado ou em nova aba).
 - **Ordenação flexível:** reordene os arquivos arrastando pela alça (`⋮⋮`) ou usando os botões **↑** (Subir), **↓** (Descer) e **×** (Remover).
 - **Ações rápidas:** organize em ordem alfabética (**A→Z**, **Z→A**), inverta a lista (**Inverter**) ou limpe tudo (**Limpar**).
 - **Resumo em tempo real:** exibe a quantidade total de arquivos, páginas e o tamanho de cada PDF.
@@ -31,3 +32,10 @@ A suíte de testes usa o runner nativo do Node.js (`node:test`) com o `vendor/pd
 ```bash
 node --test tests/merge.test.mjs
 ```
+
+## Autoria
+
+Desenvolvido por **Prof. Esp. Rafael de Sena Selvagio**
+
+- GitHub: [professor-rafael-selvagio](https://github.com/professor-rafael-selvagio)
+- LinkedIn: [/in/rafaelselvagio](https://www.linkedin.com/in/rafaelselvagio/)
