@@ -1,6 +1,6 @@
 # PDF Studio
 
-Suíte minimalista **100% client-side** para manipular arquivos PDF diretamente no navegador, sem envio de arquivos para servidores externos.
+Suíte minimalista para manipular arquivos PDF diretamente no navegador, sem envio de arquivos para servidores externos.
 
 **Acesse online:** [https://professor-rafael-selvagio.github.io/pdf-studio/](https://professor-rafael-selvagio.github.io/pdf-studio/)
 
