@@ -113,7 +113,7 @@ body {
   gap: 10px;
 }
 
-.mobile-nav-toggle {
+.btn.mobile-nav-toggle {
   display: none;
 }
 
@@ -1116,7 +1116,7 @@ body.modal-open {
 
 /* Tablet / Drawer breakpoint */
 @media (max-width: 900px) {
-  .mobile-nav-toggle {
+  .btn.mobile-nav-toggle {
     display: inline-flex;
   }
 
