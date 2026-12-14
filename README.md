@@ -1,8 +1,8 @@
-# Ferramentas PDF
+# PDF Studio
 
 Suíte minimalista **100% client-side** para manipular arquivos PDF diretamente no navegador, sem envio de arquivos para servidores externos.
 
-**Acesse online:** [https://professor-rafael-selvagio.github.io/juntar-pdf/](https://professor-rafael-selvagio.github.io/juntar-pdf/)
+**Acesse online:** [https://professor-rafael-selvagio.github.io/pdf-studio/](https://professor-rafael-selvagio.github.io/pdf-studio/)
 
 ## Ferramentas disponíveis
 
@@ -25,7 +25,7 @@ Suíte minimalista **100% client-side** para manipular arquivos PDF diretamente 
 Por utilizar módulos ES (`<script type="module">`) e Web Worker local do PDF.js, sirva a pasta por um servidor HTTP local:
 
 ```bash
-cd /Users/rafael.selvagio/Projetos/MyApps/SoftwaresIA/juntar-pdf
+cd /Users/rafael.selvagio/Projetos/MyApps/SoftwaresIA/pdf-studio
 python3 -m http.server 8080
 ```
 
