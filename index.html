@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Junte arquivos PDF na ordem desejada diretamente no seu navegador, 100% gratuito e privado.">
+  <title>Juntar PDF — Combine arquivos PDF no navegador</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="app-header">
+      <div class="brand-badge" aria-hidden="true">
+        <span class="brand-dot"></span>
+        <span>Ferramenta Local</span>
+      </div>
+      <h1>Juntar PDF</h1>
+      <p class="subtitle">
+        Combine vários arquivos PDF na ordem exata que você quiser, sem enviar nada para servidores.
+      </p>
+    </header>
+
+    <main class="app-main">
+      <section class="card upload-card" aria-labelledby="upload-heading">
+        <h2 id="upload-heading" class="sr-only">Adicionar arquivos PDF</h2>
+        <div
+          id="dropzone"
+          class="dropzone"
+          role="button"
+          tabindex="0"
+          aria-label="Selecionar ou arrastar arquivos PDF para juntar"
+        >
+          <input
+            id="file-input"
+            class="sr-only"
+            type="file"
+            accept=".pdf,application/pdf"
+            multiple
+          >
+          <div class="dropzone-icon" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="12" y1="18" x2="12" y2="12"></line>
+              <line x1="9" y1="15" x2="15" y2="15"></line>
+            </svg>
+          </div>
+          <p class="dropzone-title">Arraste seus arquivos PDF aqui</p>
+          <p class="dropzone-hint">ou <span class="dropzone-link">clique para escolher do dispositivo</span></p>
+          <p class="dropzone-meta">Aceita múltiplos arquivos <code>.pdf</code> • Sem limite de envio</p>
+        </div>
+      </section>
+
+      <div
+        id="status-banner"
+        class="status-banner"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+
+      <section id="workspace-section" class="card workspace-card" aria-labelledby="list-heading" hidden>
+        <div class="toolbar">
+          <div class="toolbar-summary">
+            <h2 id="list-heading">Ordem dos arquivos</h2>
+            <p id="summary-counter" class="summary-counter">0 arquivos • 0 páginas</p>
+          </div>
+
+          <div class="quick-actions" role="group" aria-label="Ordenação rápida e limpeza">
+            <button type="button" id="sort-az-btn" class="btn btn-ghost" title="Ordenar de A a Z">A→Z</button>
+            <button type="button" id="sort-za-btn" class="btn btn-ghost" title="Ordenar de Z a A">Z→A</button>
+            <button type="button" id="reverse-btn" class="btn btn-ghost" title="Inverter ordem atual">Inverter</button>
+            <button type="button" id="clear-btn" class="btn btn-ghost btn-danger-text" title="Remover todos os arquivos">Limpar</button>
+          </div>
+        </div>
+
+        <p class="reorder-tip">
+          Arraste pelo ícone <span aria-hidden="true">⋮⋮</span> ou use os botões <strong>↑</strong> e <strong>↓</strong> para definir a sequência final.
+        </p>
+
+        <ol id="pdf-list" class="pdf-list" aria-label="Lista ordenada de arquivos PDF"></ol>
+
+        <div class="merge-bar">
+          <div class="filename-field">
+            <label for="output-filename">Nome do arquivo final</label>
+            <input
+              id="output-filename"
+              type="text"
+              placeholder="pdfs-unidos.pdf"
+              autocomplete="off"
+              spellcheck="false"
+            >
+          </div>
+
+          <button type="button" id="merge-btn" class="btn btn-primary">
+            <span id="merge-btn-label">Juntar PDFs e Baixar</span>
+          </button>
+        </div>
+      </section>
+
+      <aside class="privacy-notice" aria-label="Aviso de privacidade">
+        <svg class="privacy-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+        <p>
+          <strong>Privacidade garantida:</strong> todo o processamento acontece 100% localmente no seu navegador. Nenhum arquivo é enviado para servidores externos.
+        </p>
+      </aside>
+    </main>
+  </div>
+
+  <script src="./vendor/pdf-lib.min.js"></script>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
